@@ -29,17 +29,41 @@
 <link rel="stylesheet" href="interaction-details.css?v=108">
 <meta name="robots" content="noindex, nofollow">
 <style>
-#identity .incity-card .card-media{display:grid;place-items:center;isolation:isolate;background:#f7f7f4}
-.incity-card .card-media::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(to right,#1f1f1f17 1px,transparent 1px),linear-gradient(to bottom,#1f1f1f17 1px,transparent 1px);background-size:24px 24px;background-position:center;opacity:0;transition:opacity .28s ease}
+#identity .incity-card .card-media{display:grid;place-items:center;isolation:isolate;background:#f7f7f4;color:#1f1f1f}
+.incity-card .card-media::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(to right,currentColor 1px,transparent 1px),linear-gradient(to bottom,currentColor 1px,transparent 1px);background-size:22px 22px;background-position:50% 50%;opacity:.09}
 .incity-cover-logo{display:block;width:94%;height:auto;overflow:visible}
-.incity-card:hover .card-media::before,.incity-card:focus-visible .card-media::before{opacity:1}
+.incity-cover-symbol{fill:#e52328}
+.incity-cover-wordmark{fill:currentColor}
 @media (prefers-reduced-motion:no-preference){
- .incity-card:hover .incity-cover-symbol,.incity-card:focus-visible .incity-cover-symbol{animation:incity-cover-draw .7s ease both}
- .incity-card:hover .incity-cover-wordmark,.incity-card:focus-visible .incity-cover-wordmark{animation:incity-cover-type .55s .12s ease both}
+ #identity .incity-card .card-media{animation:incity-cover-palette 9s linear infinite}
+ .incity-card .card-media::before{animation:incity-cover-grid 9s linear infinite}
+ .incity-cover-logo{animation:incity-cover-scale 9s ease-in-out infinite}
+ .incity-cover-symbol{animation:incity-cover-mark 9s ease-in-out infinite}
 }
-@keyframes incity-cover-draw{from{fill-opacity:.16;stroke:#e52328;stroke-width:1.6;stroke-dasharray:12 9}to{fill-opacity:1;stroke:#e52328;stroke-width:0;stroke-dasharray:2 0}}
-@keyframes incity-cover-type{from{opacity:.42;translate:0 6px}to{opacity:1;translate:0 0}}
-@media (prefers-reduced-motion:reduce){.incity-card .card-media::before{transition:none}}
+/* The opening and closing values match to hide the loop boundary. */
+@keyframes incity-cover-palette{
+ 0%,24%,94%,100%{background-color:#f7f7f4;color:#1f1f1f}
+ 34%,52%{background-color:#1f1f1f;color:#fff}
+ 62%,84%{background-color:#e52328;color:#fff}
+}
+@keyframes incity-cover-grid{
+ 0%{background-position:50% 50%;opacity:.09}
+ 25%,72%{opacity:.18}
+ 50%{opacity:.07}
+ 94%{opacity:.09}
+ 100%{background-position:calc(50% + 22px) calc(50% + 22px);opacity:.09}
+}
+@keyframes incity-cover-scale{
+ 0%,24%,52%,84%,100%{transform:scale(1)}
+ 34%,62%{transform:scale(.94)}
+ 43%,73%{transform:scale(1.035)}
+}
+@keyframes incity-cover-mark{
+ 0%,3%,23%,34%,52%,94%,100%{fill:#e52328;fill-opacity:1;stroke:#e52328;stroke-width:0;stroke-dashoffset:0}
+ 10%{fill:#e52328;fill-opacity:.16;stroke:#e52328;stroke-width:1.55;stroke-dasharray:13 8;stroke-dashoffset:16}
+ 18%{fill:#e52328;fill-opacity:.78;stroke:#e52328;stroke-width:.7;stroke-dasharray:13 8;stroke-dashoffset:0}
+ 62%,84%{fill:#fff;fill-opacity:1;stroke:#fff;stroke-width:0;stroke-dashoffset:0}
+}
 </style>
 </head>
 <body>
